@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Crochet | Handmade Fashion</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffaf7;color:#342522}
+header{position:sticky;top:0;z-index:10;background:#fffaf7cc;backdrop-filter:blur(10px);border-bottom:1px solid #eadbd4}
+nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:700;color:#7b4b3a}
+.logo span{display:block;font:12px Arial;letter-spacing:3px;text-align:center;color:#b47a65}
+.cart{border:0;background:#7b4b3a;color:white;border-radius:22px;padding:10px 16px;cursor:pointer}
+.hero{max-width:1100px;margin:auto;padding:70px 20px 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+.hero h1{font:clamp(42px,7vw,76px) Georgia,serif;line-height:.98;margin:12px 0;color:#5e392d}
+.hero p{font-size:18px;line-height:1.6;color:#765e55;max-width:520px}
+.btn{display:inline-block;margin-top:22px;padding:13px 21px;background:#7b4b3a;color:white;text-decoration:none;border-radius:28px}
+.art{height:360px;border-radius:45% 45% 20% 20%;background:linear-gradient(135deg,#e9c5b5,#f5dfd4 50%,#dca998);display:flex;align-items:center;justify-content:center;font-size:100px;box-shadow:0 20px 50px #8b5a4520}
+section{max-width:1100px;margin:auto;padding:35px 20px}
+.title{text-align:center;font:34px Georgia,serif;color:#5e392d;margin-bottom:25px}
+.categories{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.categories button{padding:9px 18px;border:1px solid #dcc4ba;background:white;border-radius:22px;cursor:pointer;color:#68483d}
+.search{width:100%;padding:14px 18px;border:1px solid #decac2;border-radius:25px;background:white;outline:none;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border:1px solid #eadbd4;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #6b463010}
+.pic{height:210px;background:linear-gradient(135deg,#f2d8cd,#e8b9a9);display:flex;align-items:center;justify-content:center;font-size:70px}
+.info{padding:15px}.info h3{font-size:17px;margin-bottom:7px}.price{font-weight:700;color:#7b4b3a}.add{width:100%;margin-top:12px;padding:10px;border:0;border-radius:20px;background:#f0dfd7;color:#633c30;cursor:pointer;font-weight:bold}
+footer{margin-top:50px;background:#5e392d;color:#fff1eb;text-align:center;padding:35px 20px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#342522;color:white;padding:12px 20px;border-radius:25px;display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.art{height:280px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.pic{height:170px}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="logo">Khushi Crochet<span>HANDMADE FASHION</span></div>
+<button class="cart" onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+</nav></header>
+
+<main>
+<div class="hero">
+<div>
+<small>HANDMADE • COZY • UNIQUE</small>
+<h1>Made with love, stitched for you.</h1>
+<p>Discover beautiful handmade crochet fashion and cozy pieces from Khushi Crochet.</p>
+<a class="btn" href="#shop">Shop Collection</a>
+</div>
+<div class="art">🧶</div>
+</div>
+
+<section id="shop">
+<h2 class="title">Our Collection</h2>
+<div class="categories">
+<button onclick="filter('All')">All</button><button onclick="filter('Tops')">Tops</button>
+<button onclick="filter('Accessories')">Accessories</button><button onclick="filter('Cozy')">Cozy</button>
+</div>
+<input class="search" id="search" placeholder="🔎 Search products..." oninput="render()">
+<div class="grid" id="products"></div>
+</section>
+</main>
+
+<section id="admin" style="max-width:900px;margin:20px auto 50px;padding:25px 20px;background:#fff;border:1px solid #eadbd4;border-radius:20px">
+<h2 class="title" style="margin-bottom:10px">Product Manager</h2>
+<p style="text-align:center;color:#765e55;margin-bottom:20px">Add products, upload photos, and edit prices directly in this browser.</p>
+<div style="display:grid;gap:10px;grid-template-columns:1fr 1fr">
+<input id="pname" class="search" placeholder="Product name">
+<input id="pprice" class="search" type="number" placeholder="Price (₹)">
+<input id="pcat" class="search" placeholder="Category (Tops / Accessories / Cozy)">
+<input id="pimg" class="search" type="file" accept="image/*">
+</div>
+<button class="btn" style="border:0;cursor:pointer" onclick="addProduct()">Add Product</button>
+<button class="btn" style="border:0;cursor:pointer;background:#d9b7a8" onclick="resetProducts()">Reset Demo Products</button>
+<div id="manage" style="margin-top:25px;display:grid;gap:12px"></div>
+</section>
+
+<footer>
+<h2>Khushi Crochet</h2><p style="margin:10px">Handmade with love 🧶</p>
+<p>For orders: WhatsApp us • © 2026 Khushi Crochet</p>
+</footer>
+<div id="toast"></div>
+
+<script>
+const demoProducts=[
+{name:"Crochet Flower Top",price:799,cat:"Tops",emoji:"🌸"},
+{name:"Cozy Crochet Cardigan",price:1299,cat:"Cozy",emoji:"🧥"},
+{name:"Handmade Crochet Bag",price:599,cat:"Accessories",emoji:"👜"},
+{name:"Crochet Bucket Hat",price:449,cat:"Accessories",emoji:"👒"},
+{name:"Soft Crochet Sweater",price:999,cat:"Cozy",emoji:"🧶"},
+{name:"Crochet Summer Top",price:749,cat:"Tops",emoji:"👚"},
+{name:"Mini Crochet Pouch",price:299,cat:"Accessories",emoji:"🎀"},
+{name:"Cozy Handmade Scarf",price:549,cat:"Cozy",emoji:"🧣"}
+];
+let products=JSON.parse(localStorage.getItem("khushiProducts")||"null")||demoProducts;
+let selected="All",cart=0;
+
+function save(){localStorage.setItem("khushiProducts",JSON.stringify(products))}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(selected==="All"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map((p,i)=>{
+   const realIndex=products.indexOf(p);
+   const visual=p.image?`<img src="${p.image}" style="width:100%;height:100%;object-fit:cover">`:p.emoji;
+   return `<article class="card"><div class="pic">${visual}</div><div class="info">
+   <h3>${escapeHtml(p.name)}</h3><div class="price">₹${p.price}</div>
+   <button class="add" onclick="add()">Add to Cart</button>
+   <button class="add" style="background:#7b4b3a;color:white" onclick="order('${encodeURIComponent(p.name)}',${p.price})">Order on WhatsApp</button>
+   </div></article>`
+ }).join("");
+ renderManager();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function renderManager(){
+ const box=document.getElementById("manage");
+ if(!box)return;
+ box.innerHTML=products.map((p,i)=>`<div style="display:grid;grid-template-columns:70px 1fr 100px 110px 80px;gap:8px;align-items:center;background:#fffaf7;padding:10px;border-radius:12px">
+ ${p.image?`<img src="${p.image}" style="width:60px;height:60px;object-fit:cover;border-radius:10px">`:`<div style="font-size:35px;text-align:center">${p.emoji||"🧶"}</div>`}
+ <input value="${escapeHtml(p.name)}" onchange="editName(${i},this.value)" style="padding:9px;border:1px solid #decac2;border-radius:8px">
+ <input type="number" value="${p.price}" onchange="editPrice(${i},this.value)" style="padding:9px;border:1px solid #decac2;border-radius:8px">
+ <label style="font-size:12px">Photo <input type="file" accept="image/*" onchange="changePhoto(${i},this.files[0])"></label>
+ <button onclick="removeProduct(${i})" style="border:0;background:#ead1c7;padding:9px;border-radius:8px;cursor:pointer">Delete</button>
+ </div>`).join("");
+}
+function addProduct(){
+ const name=document.getElementById("pname").value.trim(), price=Number(document.getElementById("pprice").value), cat=document.getElementById("pcat").value.trim()||"Tops", file=document.getElementById("pimg").files[0];
+ if(!name||!price){toast("Product name and price required");return}
+ const finish=(image)=>{products.push({name,price,cat,emoji:"🧶",image});save();render();document.getElementById("pname").value="";document.getElementById("pprice").value="";document.getElementById("pcat").value="";document.getElementById("pimg").value="";toast("Product added")}
+ if(file){const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else finish("");
+}
+function changePhoto(i,file){if(!file)return;const r=new FileReader();r.onload=()=>{products[i].image=r.result;save();render()};r.readAsDataURL(file)}
+function editName(i,v){products[i].name=v;save();render()}
+function editPrice(i,v){products[i].price=Number(v)||0;save();render()}
+function removeProduct(i){products.splice(i,1);save();render();toast("Product removed")}
+function resetProducts(){products=JSON.parse(JSON.stringify(demoProducts));save();render();toast("Demo products restored")}
+function filter(x){selected=x;render()}
+function add(){cart++;document.getElementById("count").textContent=cart;toast("Added to cart 🛍️")}
+function order(name,price){const msg=`Hello Khushi Crochet! I want to order: ${decodeURIComponent(name)} - ₹${price}.`;window.open("https://wa.me/919128149328?text="+encodeURIComponent(msg),"_blank")}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",1500)}
+render();
+let selected="All",cart=0;
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(selected==="All"||p.cat===selected)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="card"><div class="pic">${p.emoji}</div><div class="info">
+ <h3>${p.name}</h3><div class="price">₹${p.price}</div>
+ <button class="add" onclick="add()">Add to Cart</button></div></article>`).join("");
+}
+function filter(x){selected=x;render()}
+function add(){cart++;document.getElementById("count").textContent=cart;toast("Added to cart 🛍️")}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",1500)}
+function showCart(){toast(cart?`You have ${cart} item(s) in your cart`:"Your cart is empty")}
+render();
+</script>
+</body>
+</html>
